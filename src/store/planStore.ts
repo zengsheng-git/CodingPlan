@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware'
 import type { NormalizedPlan, ProviderId, UpstreamSource } from '@/types/plan'
 import { getProvider } from '@/lib/providers'
 import { bestPlan, detectNoSubscription } from '@/lib/parse'
+import { useHistoryStore } from '@/store/historyStore'
 
 interface NoSubscriptionInfo {
   code: number
@@ -188,6 +189,12 @@ export const usePlanStore = create<PlanState>()(
               ...plan,
               models: plan.models.filter(m => m.model_name !== 'video'),
             }
+          }
+          // DeepSeek: 查询成功后把余额快照写入本地历史, 供趋势曲线使用
+          if (state.provider === 'deepseek' && plan?.balance_infos?.length) {
+            useHistoryStore
+              .getState()
+              .recordBalance(plan.balance_infos, plan.is_available !== false)
           }
           set({
             data: json,

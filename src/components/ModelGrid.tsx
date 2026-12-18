@@ -1,6 +1,7 @@
 import { Boxes, Eye, Inbox, KeyRound, Wallet } from 'lucide-react'
 import { usePlanStore } from '@/store/planStore'
 import ModelRemainCard, { ModelRemainCardSkeleton } from '@/components/ModelRemainCard'
+import BalanceTrendChart from '@/components/BalanceTrendChart'
 import type { DeepseekBalanceInfo } from '@/types/plan'
 
 export default function ModelGrid() {
@@ -60,6 +61,8 @@ export default function ModelGrid() {
             <BalanceCard key={info.currency + i} info={info} index={i} />
           ))}
         </div>
+        {/* 本地余额历史 → 趋势曲线 */}
+        <BalanceTrendChart />
       </section>
     )
   }
@@ -109,7 +112,8 @@ function BalanceHeader({ source, isAvailable }: { source?: string; isAvailable: 
           <h2 className="font-display text-lg font-semibold text-text-primary">账户余额</h2>
         </div>
         <p className="mt-1 text-xs text-text-muted">
-          DeepSeek 为预付费扣费模式,显示账户余额(赠金 + 充值金)。调用记录请登录
+          DeepSeek 为预付费扣费模式,显示账户余额(赠金 + 充值金)。本页会自动记录每次查询的余额,
+          下方曲线可查看变化趋势;官方调用明细请登录
           <a
             href="https://platform.deepseek.com/usage"
             target="_blank"
